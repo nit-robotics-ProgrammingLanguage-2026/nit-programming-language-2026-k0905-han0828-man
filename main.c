@@ -3,21 +3,28 @@
 
 int main(void)
 {
-    char str[100];
-    int len;
-    int i;
-    char temp;
+ char str[100];
+ int len;
+ char temp;
+ char *left;
+ char *right;
 
-    scanf("%s", str);
-    len = strlen(str);
+ scanf("%s", str);
+ len = strlen(str);
 
-    for (i = 0; i < len / 2; i++)
-    {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
-    }
+ left = str;
+ right = str + len - 1;
 
-    printf("%s", str);
-    return 0;
+ while (left < right)
+ {
+ temp = *left;
+ *left = *right;
+ *right = temp;
+
+ left++;
+ right--;
+ }
+
+ printf("%s", str);
+ return 0;
 }
